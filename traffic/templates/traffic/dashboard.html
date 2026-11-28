@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Traffic Signal Control</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin: 30px 0 15px;
+            font-size: 20px;
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .controls form {
+            display: inline-block;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .start {
+            background: #16a34a;
+            color: white;
+        }
+
+        .stop {
+            background: #dc2626;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Autonomous Traffic Signal Control</h1>
+
+    <p class="subtitle">
+        AI-powered adaptive traffic management system
+    </p>
+
+    <p class="status">
+        Simulation Status: {{ simulation_status }}
+    </p>
+
+    <h2 class="section-title">Signal Information</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Active Signal</h3>
+            <div class="value">{{ active_signal }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Green Duration</h3>
+            <div class="value">{{ green_duration }} sec</div>
+        </div>
+
+        <div class="card">
+            <h3>Agent Prediction</h3>
+            <div class="value">{{ prediction }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Agent Selected</h3>
+            <div class="value">{{ selected }}</div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Traffic Metrics</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>North-South Vehicles</h3>
+            <div class="value">{{ ns_vehicles }}</div>
+        </div>
+
+        <div class="card">
+            <h3>East-West Vehicles</h3>
+            <div class="value">{{ ew_vehicles }}</div>
+        </div>
+
+        <div class="card">
+            <h3>North-South Queue</h3>
+            <div class="value">{{ ns_queue }}</div>
+        </div>
+
+        <div class="card">
+            <h3>East-West Queue</h3>
+            <div class="value">{{ ew_queue }}</div>
+        </div>
+
+        <div class="card">
+            <h3>NS Waiting Time</h3>
+            <div class="value">{{ ns_wait }} sec</div>
+        </div>
+
+        <div class="card">
+            <h3>EW Waiting Time</h3>
+            <div class="value">{{ ew_wait }} sec</div>
+        </div>
+
+        <div class="card">
+            <h3>Simulation Time</h3>
+            <div class="value">{{ simulation_time }} sec</div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="action" value="start" class="start">
+                Start Simulation
+            </button>
+        </form>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" name="action" value="stop" class="stop">
+                Stop Simulation
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+<script>
+    // Refresh dashboard every 1 second
+    setInterval(function() {
+        window.location.reload();
+    }, 1000);
+</script>
+</html>

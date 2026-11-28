@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+*.sqlite3
+db.sqlite3
+staticfiles/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Runtime files
+simulation_state.json
+simulation_state.json.tmp
+simulation_debug.log
+*.log
+
+
+# Generated SUMO output
+*.tripinfo.xml
+*.rou.alt.xml
+*.netstate.xml
+*.summary.xml
+*.emission.xml
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+dataset+documentation/Details.txt
+simulation/intersection/test_traffic_reader.py

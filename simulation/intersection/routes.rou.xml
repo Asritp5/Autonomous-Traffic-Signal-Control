@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<routes>
+
+    <!-- North-South vehicles: blue -->
+    <vType id="ns_car"
+           accel="2.6"
+           decel="4.5"
+           sigma="0.5"
+           length="5"
+           width="1.8"
+           height="1.5"
+           maxSpeed="8.33"
+           guiShape="passenger"
+           color="0,0.5,1"/>
+
+    <!-- East-West vehicles: orange -->
+    <vType id="ew_car"
+           accel="2.6"
+           decel="4.5"
+           sigma="0.5"
+           length="5"
+           width="1.8"
+           height="1.5"
+           maxSpeed="8.33"
+           guiShape="passenger"
+           color="1,0.5,0"/>
+
+    <!-- Routes -->
+    <route id="north_south" edges="north_to_center center_to_south"/>
+    <route id="south_north" edges="south_to_center center_to_north"/>
+    <route id="east_west" edges="east_to_center center_to_west"/>
+    <route id="west_east" edges="west_to_center center_to_east"/>
+
+    <!-- North-South traffic -->
+    <flow id="ns_traffic" type="ns_car" route="north_south"
+          begin="0" end="600" vehsPerHour="300"/>
+
+    <flow id="sn_traffic" type="ns_car" route="south_north"
+          begin="0" end="600" vehsPerHour="300"/>
+
+    <!-- East-West traffic -->
+    <flow id="ew_traffic" type="ew_car" route="east_west"
+          begin="0" end="600" vehsPerHour="300"/>
+
+    <flow id="we_traffic" type="ew_car" route="west_east"
+          begin="0" end="600" vehsPerHour="300"/>
+
+</routes>

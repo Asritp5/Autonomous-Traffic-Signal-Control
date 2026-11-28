@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-28T13:39:04.662295+05:30 by Eclipse SUMO netconvert 1.28.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="simulation/intersection/network.net.xml"/>
+    </input>
+
+    <output>
+        <plain-output-prefix value="simulation/intersection/updated"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<connections version="1.20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/connections_file.xsd">
+    <connection from="center_to_east" to="east_to_center" fromLane="1" toLane="1"/>
+
+    <connection from="center_to_north" to="north_to_center" fromLane="1" toLane="1"/>
+
+    <connection from="center_to_south" to="south_to_center" fromLane="1" toLane="1"/>
+
+    <connection from="center_to_west" to="west_to_center" fromLane="1" toLane="1"/>
+
+    <connection from="east_to_center" to="center_to_north" fromLane="0" toLane="0"/>
+    <connection from="east_to_center" to="center_to_west" fromLane="0" toLane="0"/>
+    <connection from="east_to_center" to="center_to_west" fromLane="1" toLane="1"/>
+    <connection from="east_to_center" to="center_to_south" fromLane="1" toLane="1"/>
+    <connection from="east_to_center" to="center_to_east" fromLane="1" toLane="1"/>
+
+    <connection from="north_to_center" to="center_to_west" fromLane="0" toLane="0"/>
+    <connection from="north_to_center" to="center_to_south" fromLane="0" toLane="0"/>
+    <connection from="north_to_center" to="center_to_south" fromLane="1" toLane="1"/>
+    <connection from="north_to_center" to="center_to_east" fromLane="1" toLane="1"/>
+    <connection from="north_to_center" to="center_to_north" fromLane="1" toLane="1"/>
+
+    <connection from="south_to_center" to="center_to_east" fromLane="0" toLane="0"/>
+    <connection from="south_to_center" to="center_to_north" fromLane="0" toLane="0"/>
+    <connection from="south_to_center" to="center_to_north" fromLane="1" toLane="1"/>
+    <connection from="south_to_center" to="center_to_west" fromLane="1" toLane="1"/>
+    <connection from="south_to_center" to="center_to_south" fromLane="1" toLane="1"/>
+
+    <connection from="west_to_center" to="center_to_south" fromLane="0" toLane="0"/>
+    <connection from="west_to_center" to="center_to_east" fromLane="0" toLane="0"/>
+    <connection from="west_to_center" to="center_to_east" fromLane="1" toLane="1"/>
+    <connection from="west_to_center" to="center_to_north" fromLane="1" toLane="1"/>
+    <connection from="west_to_center" to="center_to_west" fromLane="1" toLane="1"/>
+
+</connections>
